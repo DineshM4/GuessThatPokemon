@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='silhouettes/style.css') }}">
+</head>
+
+<body>
+  <h1>{{ "You Win!" if win else "You Lose!" }}</h1>
+
+  <p>The Pokémon was {{ answer }}</p>
+
+
+  <p>User Wins: {{ wins }}</p>
+  <p>Total Games: {{ games }}</p>
+
+  <a href="/start?source=stats">Play Again</a>
+
+  <a href="/home">Back to Home</a>
+
+  <br>
+</body>
+</html>

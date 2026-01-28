@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess That Pokémon</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='silhouettes/style.css') }}">
+</head>
+
+<body>
+  <h2>Guesses Left: {{ guesses_left }}</h2>
+
+  <p><b>Previous guesses:</b> {{ guesses|join(", ") or "None" }}</p>
+
+  <ul>
+    {% for k, v in hints.items() %}
+      <li>
+        <b>{{ k }}</b>:
+        {% if "Image" in k %}
+          <img src="/{{ v }}" width="200">
+        {% else %}
+          {{ v }}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+<div style="display:flex; gap:10px; align-items:center;">
+  <form method="POST">
+    <input name="guess" required>
+    <button type="submit">Guess</button>
+  </form>
+
+  <form method="POST" style="display:inline;">
+    <button type="submit" name="skip" value="1">Skip</button>
+  </form>
+</div>
+</body>
+</html>
